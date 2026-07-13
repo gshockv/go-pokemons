@@ -1,0 +1,23 @@
+{{define "ADD_POKEMON_FORM"}}
+<div
+  class="bg-base-100"
+>
+  <form
+    hx-post="/poke"
+    hx-trigger="submit"
+    hx-target="#pokemonsGrid"
+    hx-swap="beforeend"
+    hx-on::after-request="this.reset()"
+    class="flex align-center items-center p-4"
+  >
+    <input
+      type="text"
+      name="pokemon"
+      placeholder="Add more pokemon"
+      class="input input-sm input-bordered m-2 w-96"
+    />
+
+    <button type="submit" class="btn btn-sm btn-primary">Add</button>
+  </form>
+</div>
+{{end}}
